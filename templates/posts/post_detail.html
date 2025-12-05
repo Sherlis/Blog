@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} — Мой блог{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1>{{ post.title }}</h1>
+
+        <small class="text-muted">
+            Опубликовано: {{ post.pub_date }}
+        </small>
+
+        <hr>
+
+        <p>{{ post.content }}</p>
+    </div>
+</div>
+
+<!-- Блок комментариев -->
+<div class="mt-4">
+    <h3>Комментарии</h3>
+    {% for comment in comments %}
+        <div class="border rounded p-3 my-2 bg-white">
+            <strong>{{ comment.author }}</strong>
+            <br>
+            <small class="text-muted">{{ comment.created_date }}</small>
+            <p class="mt-2">{{ comment.content }}</p>
+        </div>
+    {% empty %}
+        <p>Пока комментариев нет.</p>
+    {% endfor %}
+</div>
+
+<!-- Форма комментариев -->
+<div class="mt-4">
+    <h3>Оставить комментарий</h3>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ comment_form.as_p }}
+        <button type="submit" class="btn btn-primary">Отправить</button>
+    </form>
+</div>
+
+{% endblock %}

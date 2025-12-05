@@ -1,0 +1,21 @@
+# virtual environment
+venv/
+env/
+
+# database
+db.sqlite3
+
+# python caches
+__pycache__/
+*.pyc
+
+# JetBrains / VSCode IDE
+.idea/
+.vscode/
+
+# Django static
+staticfiles/
+
+# migrations caches
+*/migrations/__pycache__/
+
